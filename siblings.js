@@ -1,4 +1,5 @@
-/* MACACA 同款不同色色票 v3.2.4(2026-11-23:單色款商品頁也把文字按鈕換成一顆色塊;列表頁、沒有規格的頁面不動)
+/* MACACA 同款不同色色票 v3.2.5(2026-12-07:新季頁原生色票後的第一段間距多 4px → 收齊成 32px;新季頁拿掉未選色票的淡灰外框、圓點統一極淡細邊)
+ * v3.2.4(2026-11-23:單色款商品頁也把文字按鈕換成一顆色塊;列表頁、沒有規格的頁面不動)
  * v3.2.3(2026-11-22:舊季商品頁文字按鈕只有自己一色時藏起來,只留色票列,跟新季同樣子)
  * v3.2.2(2026-11-22:色票 0.4 秒淡入;自建的色票列從 0 滑開到原本高度,下方內容不再一下子被推開;有原生色票的商品頁先等原生出現,不先自建)
  * v3.2.1(2026-11-22:原生色票比我們晚畫出來時,拿掉誤建的那列、改接在原生色票後面,修色票重複)
@@ -241,7 +242,17 @@
       '@keyframes mcSibIn{from{opacity:0}}.mc-sib-item,.mc-sib-noopt .mc-sib-label{animation:mcSibIn .4s ease-out}' +
       '@media (prefers-reduced-motion:reduce){.mc-sib-item,.mc-sib-noopt .mc-sib-label{animation:none}}' +
       // 11/22:舊季統一成新季樣子:藏只有一個選項的文字按鈕,色票列上下距離照新季原生色票(標題到圓點 0、圓點到「尺寸」15px,11/22 實測)
-      '.mc-sib-hidebox{display:none!important}.mc-sib-row.mc-sib-unified.Variation-container{margin:0 0 15px}';
+      '.mc-sib-hidebox{display:none!important}.mc-sib-row.mc-sib-unified.Variation-container{margin:0 0 15px}' +
+      // 12/7:新季頁原生色票後面有空白字元(inline-block 多 4px),第一段間距 36、自建之間 32 → 原生後的第一顆往左收 4px,全部 32(跟舊季自建列一樣)
+      '.Variation-wrap:not(.mc-sib-item)+.Variation-wrap.mc-sib-item{margin-left:-4px}' +
+      // 12/7 宏鈞「使用沒有灰框的樣子」:新季頁沒選中的色票拿掉 2px 淡灰外框(跟舊季自建列一樣);
+      // 圓點統一一圈極淡細邊(14% 黑,跟純色圓點原本的一樣),白/米白在白底才看得到
+      '.Variation-wrap .Variation-border:not(.selected){border-color:transparent}' +
+      '.Variation-wrap .Variation-thumb{border-color:rgba(0,0,0,.14)}' +
+      '.mc-sib-row .Variation-thumb{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}' +
+      // Fable:純色圓點接在原生後面會同時有邊框+內陰影(變粗)→ 邊框透明;售完淺色圖片色票只剩 .35 透明度的細邊幾乎看不到 → 售完留一圈極淡外框
+      '.Variation-wrap .Variation-thumb.mc-sib-dot{border-color:transparent}' +
+      '.mc-sib-soldout .Variation-border:not(.selected){border-color:rgba(0,0,0,.1)}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   }
 
